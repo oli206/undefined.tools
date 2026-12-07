@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { projects } from "@/data/projects";
 
 export const socialImageSize = {
   width: 1200,
@@ -6,8 +7,6 @@ export const socialImageSize = {
 };
 
 export function createSocialImage() {
-  const projects = ["mlfomo", "Backstep", "Memento", "Shotgun"];
-
   return new ImageResponse(
     <div
       style={{
@@ -54,7 +53,7 @@ export function createSocialImage() {
       >
         {projects.map((project, index) => (
           <div
-            key={project}
+            key={project.slug}
             style={{
               alignItems: "center",
               borderBottom: "1px solid #d4d2cb",
@@ -66,7 +65,7 @@ export function createSocialImage() {
               padding: "10px 0",
             }}
           >
-            <span>{project}</span>
+            <span>{project.name}</span>
             <span
               style={{
                 color: "#77766f",
@@ -74,7 +73,7 @@ export function createSocialImage() {
                 letterSpacing: 0,
               }}
             >
-              {index === 0 ? "live" : index === 1 ? "idea" : "wip"}
+              {project.status}
             </span>
           </div>
         ))}
