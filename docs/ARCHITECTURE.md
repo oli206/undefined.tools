@@ -53,3 +53,7 @@ Private project source is outside this repository. This site has no runtime or b
 7. Commit and push to `main`; Vercel deploys the new production version.
 
 A project can move from private incubation to its own repository or live deployment without changing this architecture. Only its curated metadata and optional public URL need to change.
+
+## System Design Atlas
+
+The portfolio rewrites `/system-design-atlas` and its asset paths to the separately deployed public Atlas static build. This uses the public deployment URL and needs no private credentials, source checkout, or build-time content import.

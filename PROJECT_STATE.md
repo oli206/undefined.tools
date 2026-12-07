@@ -27,6 +27,9 @@ Public, single-page portfolio for ideas, active builds, and live tools. The inte
   view with a restrained frosted backdrop.
 - Added Skraper Library TUI to the reviewed public project index.
 
+- Featured System Design Atlas and removed the Backstep, Memento, and Shotgun listings.
+- Added the Atlas route and sitemap entry.
+
 ## In progress
 
 - None.

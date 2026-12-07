@@ -19,7 +19,7 @@ export type Project = {
   };
   external?: {
     label: string;
-    href: "https://mlfomo.dev";
+    href: "https://mlfomo.dev" | "/system-design-atlas";
   };
 };
 
@@ -31,6 +31,17 @@ export type Project = {
  * implementation data here.
  */
 export const projects = [
+  {
+    slug: "system-design-atlas",
+    name: "System Design Atlas",
+    status: "live",
+    category: "System design reference",
+    summary: "An interactive map of the building blocks of modern software systems.",
+    description: "Explore components and their trade-offs, connect engineering problems to architecture patterns, and practice capacity estimates.",
+    current: "Architecture map, knowledge cards, patterns, and interview tools.",
+    next: "Expand the architecture and comparison library.",
+    external: { label: "Open Atlas", href: "/system-design-atlas" },
+  },
   {
     slug: "mlfomo",
     name: "mlfomo",
@@ -66,48 +77,6 @@ export const projects = [
       "The end-to-end library, metadata, transfer, verification, and backup workflows are implemented and in active use.",
     next:
       "Continue refining emulator setup checks, progress reporting, and recovery workflows.",
-  },
-  {
-    slug: "backstep",
-    name: "Backstep",
-    status: "idea",
-    category: "Filesystem history",
-    summary:
-      "A proposal for recording and rolling back files changed by AI agents outside Git repositories.",
-    description:
-      "Backstep is currently a research project comparing filesystem watchers, snapshots, and mediated write models. There is no implementation yet.",
-    current:
-      "Pre-implementation research and comparison with existing tools.",
-    next:
-      "Build a small test harness to measure capture gaps and rollback conflicts.",
-  },
-  {
-    slug: "memento",
-    name: "Memento",
-    status: "wip",
-    category: "Local-first spatial photo tool",
-    summary:
-      "A local-first tool for cataloging a photo library and finding image groups that may support spatial reconstruction.",
-    description:
-      "The current Python CLI extracts photo metadata, creates thumbnails, groups preliminary visits, stores results in SQLite, and generates a local HTML report. 3D reconstruction is not implemented.",
-    current:
-      "The read-only catalog and local report are implemented with generated test fixtures.",
-    next:
-      "Improve metadata coverage and evaluate a small, manually selected photo sample.",
-  },
-  {
-    slug: "shotgun",
-    name: "Shotgun",
-    status: "wip",
-    category: "Gaming assistant",
-    summary:
-      "An on-demand gaming assistant that uses the current screen to answer questions about items, bosses, and gameplay.",
-    description:
-      "The current Tauri desktop prototype includes the overlay interface, global shortcut, and window lifecycle. Screen capture and live AI requests are not implemented yet.",
-    current:
-      "Overlay interface, global shortcut, and native window lifecycle are implemented.",
-    next:
-      "Test capture and overlay behavior across representative Windows games and display setups.",
   },
 ] as const satisfies readonly Project[];
 
